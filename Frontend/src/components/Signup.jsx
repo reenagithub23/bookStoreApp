@@ -1,11 +1,14 @@
 import React from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation,useNavigate} from "react-router-dom";
 import Login from "./Login";
 import { useForm } from "react-hook-form";
+import axios from "axios";
+import toast from "react-hot-toast";
+
 
 function Signup() {
   const location = useLocation();
-  const navigate = useNavigate();
+  const navigate=useNavigate();
   const from = location.state?.from?.pathname || "/";
   const {
     register,
@@ -13,25 +16,30 @@ function Signup() {
     formState: { errors },
   } = useForm();
 
-  const onSubmit = async (data) => {
+  const onSubmit = async(data) => {
+    
     const userInfo = {
       fullname: data.fullname,
       email: data.email,
       password: data.password,
     };
-    await axios
-      .post("http://localhost:4001/user/signup", userInfo)
+    
+  
+  
+    await axios.post("http://localhost:4001/user/signup", userInfo)
       .then((res) => {
         console.log(res.data);
         if (res.data) {
           toast.success("Signup Successfully");
-          navigate(from, { replace: true });
+         navigate(from, { replace: true });
         }
-        localStorage.setItem("Users", JSON.stringify(res.data.user));
-      })
-      .catch((err) => {
+        localStorage.setItem("Users",JSON.stringify(res.data.user));
+       // navigate(from, { replace: true });
+       
+      }).catch((err) => {
         if (err.response) {
-          console.log(err);
+        console.log(err);
+          
           toast.error("Error: " + err.response.data.message);
         }
       });
@@ -41,7 +49,7 @@ function Signup() {
       <div className="flex h-screen items-center justify-center">
         <div className=" w-[600px] ">
           <div className="modal-box">
-            <form onSubmit={handleSubmit(onSubmit)} method="dialog">
+            <form onSubmit={handleSubmit(onSubmit)} >
               {/* if there is a button in form, it will close the modal */}
               <Link
                 to="/"
@@ -116,7 +124,7 @@ function Signup() {
                   >
                     Login
                   </button>{" "}
-                  <Login />
+                  
                 </p>
               </div>
             </form>
