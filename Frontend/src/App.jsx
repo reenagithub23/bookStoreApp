@@ -12,8 +12,6 @@ function App() {
     console.log(authUser);
   return (
     <>
-     
-    
      <Routes>
        <Route path="/" element={<Home />} />
        <Route path="/course" element={authUser?<Courses />:<Navigate to="/signup" />} />
